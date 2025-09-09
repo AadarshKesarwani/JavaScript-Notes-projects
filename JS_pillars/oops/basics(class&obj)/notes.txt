@@ -1,0 +1,188 @@
+🟢 OOPS (Object-Oriented Programming System) in JavaScript
+
+JavaScript originally ek prototype-based language hai, matlab objects directly dusre objects ko inherit karte hain.
+But ES6 ke baad, JS mai class syntax introduce hua jo OOPs ko aur clean banata hai.
+
+OOP ka main funda hai:
+👉 Real-world cheezo ko Objects ki tarah represent karna.
+Object ke paas hoti hain:
+
+Properties (Data Members)
+
+Methods (Functions jo object pe kaam karte hain)
+
+
+
+
+🔑 OOPs ke 4 Pillars (jo har language mai hote hain):
+
+Encapsulation
+Abstraction
+Inheritance
+Polymorphism
+
+
+
+
+
+
+
+
+
+
+🔹 Class in JavaScript (Detailed)
+1. Definition
+
+👉 JavaScript mai class ek blueprint hai objects banane ke liye.
+
+Yeh syntactic sugar hai jo constructor functions aur prototypes par hi based hai.
+
+Matlab, pehle hum function + prototype use karte the OOPs ke liye, ab modern JS mai class syntax hai jo usi cheez ko clean aur readable banata hai.
+
+
+
+📌 Reference (MDN):
+
+A class is a type of function, but instead of using function keyword, we use class keyword. Classes provide a much simpler and clearer syntax to create objects and deal with inheritance.
+
+
+
+
+
+class Car {
+  constructor(name, year) {
+    this.name = name;   // properties
+    this.year = year;
+  }
+
+  // method
+  start() {
+    return `${this.name} is starting...`;
+  }
+
+  // another method
+  getAge(currentYear) {
+    return currentYear - this.year;
+  }
+}
+
+// object create
+let car1 = new Car("BMW", 2018);
+console.log(car1.start());          // "BMW is starting..."
+console.log(car1.getAge(2025));     // 7
+
+
+
+
+
+
+
+
+
+
+🔹 Object in OOPs
+
+📌 Definition
+
+👉 Object = Data (properties/attributes) + Behavior (methods/functions)
+
+
+
+Object ek real-world entity hoti hai jo class ka ek instance hota hai.
+
+Class ko blueprint samajh lo (design ya template).
+
+Object actual cheez hai jo memory me create hota hai aur jo data + behavior hold karta hai.
+
+
+
+
+
+
+
+
+🔹 Features of Object
+
+Instance of Class
+
+Object class ke base par banaya jata hai. Without class, object ka structure defined nahi hota.
+
+Encapsulation
+
+Object ke andar data (properties) aur functions (methods) ek sath pack hote hain.
+
+Identity
+
+Har object apni ek unique identity rakhta hai (memory address alag hota hai).
+
+Message Passing
+
+Objects apas me methods ke through interact karte hain
+
+
+
+
+
+
+
+
+
+🔑 new Keyword in JavaScript / OOPs
+
+new ek operator hai jo object create karne ke liye use hota hai.
+
+Jab tum kisi class ya constructor function ke sath new use karte ho, to:
+
+Ek naya object create hota hai.
+
+Us object ka prototype link set hota hai (jaise class/function ke prototype se).
+
+Constructor function (ya class ka constructor) call hota hai aur this us naye object ko refer karta hai.
+
+Agar constructor explicitly koi object return nahi karta, to new automatically bana hua naya object return kar deta hai.
+
+
+
+
+
+
+
+
+
+
+// Class
+class Car {
+  constructor(name, year) {
+    this.name = name;
+    this.year = year;
+  }
+
+  start() {
+    return this.name + " is starting...";
+  }
+}
+
+// Object creation
+let car1 = new Car("BMW", 2020);
+let car2 = new Car("Audi", 2022);
+
+console.log(car1.start());  // BMW is starting...
+console.log(car2.start());  // Audi is starting...
+
+
+
+
+
+
+
+
+
+🔸 Yahan car1 aur car2 objects hain jo Car class ke instances hain.
+
+👉 Yahan new Car("BMW", 2020) likhne ka matlab hai:
+
+Ek naya object create karo.
+
+Constructor ko call karo aur this us naye object ko point kare.
+
+name = "BMW", year = 2020 us object ke properties ban jaayengi.

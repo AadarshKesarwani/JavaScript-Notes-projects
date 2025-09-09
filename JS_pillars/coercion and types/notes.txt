@@ -1,0 +1,101 @@
+🔹 Abstract Operations in JavaScript (ECMAScript Spec me)
+
+
+1. Abstract Operations Kya Hote Hain?
+
+Ye JavaScript ke specification (ECMAScript standard) me likhe gaye helper functions hote hain.
+
+Ye directly JavaScript code ka hissa nahi hote (tum browser console me ToBoolean() ya IsCallable() call nahi kar sakte).
+
+Inka use sirf language ke rules define karne ke liye hota hai.
+
+Matlab, JavaScript ke andar jo cheezein hoti hain (jaise type conversion, property lookup, object creation, function call mechanism, etc.), unka internal working describe karne ke liye specification me abstract operations likhe gaye hote hain.
+
+👉 Tum inhe "behind the scenes helper functions" samajh lo jo engine ke liye likhe gaye hain, programmer ke liye nahi.
+
+
+
+
+
+
+2. Example: ToBoolean Abstract Operation
+
+Spec me ek abstract operation hota hai ToBoolean(argument) jo define karta hai ki JavaScript me kisi bhi value ko true/false kaise banaya jata hai.
+
+Rules (simplified):
+
+undefined, null, 0, NaN, "" → false
+
+Baaki sab → true
+
+
+
+
+3. Abstract eqality comparsion
+
+go for ecmascript documentation 2019(7.2.14)
+
+
+
+4. ToPrimitive
+
+go for ecmascript documentation 2019(7.11)
+
+
+7.1.1 ToPrimitive ( input [ , PreferredType ] )
+The abstract operation ToPrimitive takes an input argument and an optional argument PreferredType. The abstract operation ToPrimitive converts its input argument to a non-Object type. If an object is capable of converting to more than one primitive type, it may use the optional hint PreferredType to favour that type. Conversion occurs according to the following algorithm
+
+
+Assert: input is an ECMAScript language value.
+If Type(input) is Object, then
+
+        If PreferredType is not present, let hint
+        be "default".
+        Else if PreferredType is hint String, let hint be "string".
+        Else PreferredType is hint Number, let hint be "number".
+        Let exoticToPrim be ? GetMethod(input, @@toPrimitive).
+        If exoticToPrim is not undefined, then
+            Let result be ? Call(exoticToPrim, input, « hint »).
+            If Type(result) is not Object,return result.
+            Throw a TypeError exception.
+
+        If hint is "default", set hint to "number".
+        Return ? OrdinaryToPrimitive(input, hint).
+
+Return input.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+🔹 What is Autoboxing?
+
+In JavaScript, autoboxing is when a primitive value (like string, number, boolean) is automatically wrapped into its corresponding object type (String, Number, Boolean) when you try to use object-like properties or methods on it.
+
+
+let str = "hello";
+
+// Primitive string looks like it can't have methods
+console.log(str.toUpperCase()); // "HELLO"
+
+
+
+🔹 Key Points
+
+Autoboxing happens automatically (you don’t see it).
+It allows primitives to behave like objects.
+Primitives themselves don’t have methods — but their object wrappers do.
+
+
+⚡So in easy words:
+Autoboxing means JavaScript secretly creates a temporary object around a primitive so that you can use object methods on it.

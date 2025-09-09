@@ -1,0 +1,757 @@
+//promise
+
+// A promise is an object that represents the eventual completion (or failure) of an asynchronous operation and its resulting value.
+
+// Promises are a way to handle asynchronous operations in JavaScript, providing a cleaner alternative to callback functions.
+
+// A promise can be in one of three states:
+//  pending,
+//  fulfilled,
+//  or rejected.
+
+// A promise is created using the Promise constructor, which takes a function (executor) as an argument. The executor function is executed immediately and is passed two functions: resolve and reject.
+
+ 
+
+//explaining all lines
+
+// The Promise constructor is called with a function that takes two parameters: resolve and reject.
+// This function is executed immediately when the Promise is created.
+
+
+
+
+
+
+
+const myPromise = new Promise((resolve, reject) => {
+    // Asynchronous operation here
+    const success = true; // Simulate success or failure
+    if (success) {
+        // If the operation is successful, call resolve with the result.
+        resolve("Operation successful");
+    } else {
+        // If the operation fails, call reject with the error.
+        reject("Operation failed");
+    }
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Promise
+// onFulfilled, onRejected
+
+
+//these are the two possible outcomes of a promise
+
+// onFulfilled - when the promise is resolved
+// onRejected - when the promise is rejected
+
+// Promise.prototype.then() is used to handle both outcomes
+
+// The then() method takes two arguments: onFulfilled and onRejected
+
+// These are the two possible outcomes of a promise
+
+//they are arrays of functions
+
+// The functions in these arrays are called when the promise is fulfilled or rejected
+
+//these functions remain in memory until the promise is pending
+
+// Once the promise is settled (either fulfilled or rejected), the functions are called which will execute the appropriate callbacks
+
+//these functions are called in the order they were added
+
+//they are executed in the order they were added
+
+//microtasks is the queue in which these callback are stored in order
+
+// They are executed after the currently executing script and before any macrotasks
+
+
+
+
+
+
+
+
+
+
+
+
+// promise act as a placeholder object for something that will be available/come in the future
+
+// once the future execution is done, then we might want to execute some additional logic with the result
+
+//to achieve this, we can use the .then() method on the promise
+
+// once the promise is fulfilled, we can use the .then() method to handle the result
+
+// The .then() method takes two arguments: onFulfilled and onRejected
+
+//pr.then(onFulfilled, onRejected);
+
+// onFulfilled is a function that will go to onFulfillment array
+
+// onRejected is a function that will go to onRejection array
+
+//if we just pass only one function, it will be treated as the onFulfilled handler
+
+//priority of microtasks queue is higher than macrotasks queue
+
+// microtasks are executed before macrotasks
+
+
+//return type of .then() is a brand new promise
+
+
+
+
+
+
+
+
+
+console.log("start");
+
+setTimeout(() => {
+  console.log("timer 1 done");
+}, 3000);
+
+const pr = new Promise((resolve, reject) => {
+    console.log("executor callback triggered by promise constructor");
+  const randomNumber = Math.floor(Math.random() * 100);
+  console.log("random number generated:", randomNumber);
+  setTimeout(() => {
+    if (randomNumber % 2 == 0) {
+      resolve(randomNumber);
+    } else {
+      reject(randomNumber);
+    }
+  }, 4000);
+});
+
+pr.then(
+  function f() {
+    console.log("execting f");
+  },
+  function g() {
+    console.log("execting g");
+  }
+);
+pr.then(
+  function h() {
+    console.log("execting h");
+  },
+  function i() {
+    console.log("execting i");
+  }
+);
+
+
+for(let i=0;i<1000000000;i++){}
+for(let i=0;i<1000000000;i++){}
+
+console.log("end");
+
+
+
+//output
+
+// start
+// executor callback triggered by promise constructor
+// random number generated: 25
+// end
+// timer 1 done
+// execting g
+// execting i
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//when p1.them returns a new promise p2, internally p2 is just like any other promise having a value undefined and state pending
+
+//considering p2 is not having exec callback function, then ho it will be resolved/rejected
+
+//p2=p1.then(function g (value){
+
+//g is executed when p1 is resolved
+
+//now function g returns a value, so p2 is resolved with that value
+
+//then after p2 state is fulfilled
+
+//if g throws an error, then p2 is rejected with that error
+
+//hinglish mai bolu to
+
+//jab p1 resolve hoga to g chalega
+
+//g se jo value return hogi wo p2 ko resolve kar degi       
+
+//agar g me error throw hua to p2 reject ho jayega us error ke sath
+
+//agar g me return hi nahi hai to p2 resolve ho jayega with value undefined
+
+
+
+
+
+
+
+//what is exception?
+
+//Exception ka matlab hota hai ki jab koi error ya unexpected situation aati hai program execution ke dauran
+//JavaScript me, agar koi error throw hota hai to usse exception kehte hain
+//Exceptions ko handle karne ke liye try-catch blocks ka use kiya jata hai
+
+
+//what is error?
+
+//Error ka matlab hota hai ki jab koi problem hoti hai program execution ke dauran
+//JavaScript me, agar koi error throw hota hai to usse error kehte hain
+//Errors ko handle karne ke liye try-catch blocks ka use kiya jata hai
+
+
+
+//throw keyword
+
+//throw keyword ka use karke hum manually ek error ya exception throw kar sakte hain
+//Iska syntax hai: throw expression;
+//Jahan expression koi bhi valid JavaScript expression ho sakta hai, jaise ki string, number, ya custom error object
+
+
+
+
+//try-catch block
+
+//try-catch block ka use karke hum exceptions ko handle kar sakte hain
+
+//Iska syntax hai:
+//try {
+//  // code that may throw an exception
+//} catch (error) {
+//  // code to handle the exception
+//}
+
+
+//try mai hm risky piece of code rkhte hai jo error throw kr skta hai
+
+//catch mai hm error ko handle krte hai
+
+
+
+
+function manualFunnction(){
+    const randomNumber=Math.floor(Math.random()*100);
+    if(randomNumber%2===0){
+        return randomNumber;
+    } else{
+        throw new Error('Odd number generated, throwing error');
+    }
+}
+
+
+function mainFunction(){
+    try{
+        const result=manualFunnction();
+        console.log('Function executed successfully, result:', result);
+    } catch(error){
+            console.log('An error occurred:', error.message);
+        }       
+    }
+
+
+    mainFunction();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//example
+
+
+function downloadFile(url) {
+    return new Promise((resolve, reject) => {
+        console.log(`Starting download from ${url}...`);
+        setTimeout(() => {
+            let data="some data from " + url;
+            resolve(data);      
+        }, 2000);
+        });
+    }
+
+
+function writeFile(data, filename) {
+    return new Promise((resolve, reject) => {
+        console.log(`Starting to write data to ${filename}...`);
+        setTimeout(() => {
+            console.log(`Writing completed to ${filename}`);
+            let status = "success";
+            resolve(status);
+        }, 2000);
+    });
+}
+
+
+function uploadFile(filename, url) {
+    return new Promise((resolve, reject) => {
+        console.log(`Starting upload of ${filename} to ${url}...`);
+        setTimeout(() => {
+            console.log(`Upload completed of ${filename} to ${url}`);
+            let response = "File uploaded to " + url;
+            resolve(response);
+        }, 2000);
+    });
+}
+
+
+// const np=downloadFile("http://example.com/file").then(function handleDownload(data) {
+//     console.log('Download successful:', data);
+//     return writeFile(data, "output.txt");
+// });
+
+// const np2=np.then(function handleWrite(status) {
+//     console.log('Write status:', status);
+//     return uploadFile("output.txt", "http://example.com/upload");
+// });
+
+// const np3=np2.then(function handleUpload(response) {
+//     console.log('Upload response:', response);
+// }).catch(function handleError(error) {
+//     console.error('Error occurred:', error);
+// });
+
+// console.log("End of script");
+
+// Chained version
+
+downloadFile("http://example.com/file")
+    .then(function handleDownload(data) {
+        console.log('Download successful:', data);
+        return writeFile(data, "output.txt");
+    })
+    .then(function handleWrite(status) {
+        console.log('Write status:', status);
+        return uploadFile("output.txt", "http://example.com/upload");
+    })
+    .then(function handleUpload(response) {
+        console.log('Upload response:', response);
+    })
+    .catch(function handleError(error) {
+        console.log('Error occurred: ' + error);
+    });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//promisedemo
+
+
+
+function downloadFile(url) {
+    return new Promise((resolve, reject) => {
+        console.log(`Starting download from ${url}...`);
+        setTimeout(() => {
+            let data="some data from " + url;
+            resolve(data);      
+        }, 2000);
+        });
+    }
+
+
+function writeFile(data, filename) {
+    return new Promise((resolve, reject) => {
+        console.log(`Starting to write data to ${filename}...`);
+        setTimeout(() => {
+            console.log(`Writing completed to ${filename}`);
+            let status = "success";
+            resolve(status);
+        }, 2000);
+    });
+}
+
+
+function uploadFile(filename, url) {
+    return new Promise((resolve, reject) => {
+        console.log(`Starting upload of ${filename} to ${url}...`);
+        setTimeout(() => {
+            console.log(`Upload completed of ${filename} to ${url}`);
+            let response = "File uploaded to " + url;
+            resolve(response);
+        }, 2000);
+    });
+}
+
+
+
+
+function *excec(){
+
+    console.log("Execution started");
+    const downloadedData = yield downloadFile("http://example.com/file");
+    console.log("Downloaded Data:", downloadedData);
+
+    const writeResponse = yield writeFile(downloadedData, "localfile.txt");
+    console.log("Write Status:", writeResponse);
+
+    const uploadResponse = yield uploadFile("localfile.txt", "http://example.com/upload");
+    console.log("Upload Response:", uploadResponse);
+
+    return uploadResponse;
+}
+
+
+const it=excec();
+const ft=it.next();
+ft.value.then(function doAfterReceivingData(value){
+    console.log("Calling do after receiving is finished"+value);
+
+    const future=it.next(value);
+    if(future.done) return;
+    future.value.then(doAfterReceivingData);
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                //what is async function
+
+
+
+
+
+//async function ek aisi function hai jo async keyword ke sath declare ki jati hai
+
+//async function hamesha ek promise return karti hai
+
+//agar non-promise value return ki jati hai to,ek brand new prominse return hota hai jo us value ke sath resolve hota hai aur state fulfilled hota hai
+
+//agar function ek value return karta hai, to promise us value ke sath resolve hoga
+
+//agar function ek exception throw karta hai, to promise us exception ke sath reject hoga
+
+//async function me await expression ho sakta hai jo async function ki execution ko pause karta hai aur passed promise ke resolve ya reject hone ka intezar karta hai
+
+
+//agar normal promise return hota hai to wo promise hi return hota hai
+
+
+//we only await on promises object.whenever that promise is fulfilled or rejected then if the main thread is empty then we return to that async function and continue the execution from where it was paused with the resolved value or rejected value
+
+//await sirf async function ke andar hi use kiya ja sakta hai
+
+//await code ko intezar karne ke liye banata hai jab tak promise resolve nahi hota aur resolved value ko return karta hai
+
+//agar promise reject hota hai, to await expression rejected value ko throw karta hai
+
+
+//async function internally uses generator iterator and promise to handle asynchronous operations in a more synchronous manner
+
+//u do not need to manually handle the iterator and promise chaining as shown in the previous example with generator functions
+
+//async await makes the code more readable and easier to understand
+
+
+
+
+
+
+
+
+
+//async function is a function that is declared with the async keyword
+
+//async function always returns a promise
+
+//if the function returns a value, the promise will be resolved with that value
+
+//if the function throws an exception, the promise will be rejected with that exception 
+
+//async function can contain await expression that pauses the execution of the async function and waits for the passed promise to resolve or reject
+
+//await can only be used inside an async function
+
+//await makes the code wait until the promise is resolved and returns the resolved value
+
+//if the promise is rejected, the await expression throws the rejected value
+
+
+
+
+
+
+
+
+function downloadFile(url) {
+    return new Promise((resolve, reject) => {
+        console.log(`Starting download from ${url}...`);
+        setTimeout(() => {
+            let data="some data from " + url;
+            resolve(data);      
+        }, 2000);
+        });
+    }
+
+
+function writeFile(data, filename) {
+    return new Promise((resolve, reject) => {
+        console.log(`Starting to write data to ${filename}...`);
+        setTimeout(() => {
+            console.log(`Writing completed to ${filename}`);
+            let status = "success";
+            resolve(status);
+        }, 2000);
+    });
+}
+
+
+function uploadFile(filename, url) {
+    return new Promise((resolve, reject) => {
+        console.log(`Starting upload of ${filename} to ${url}...`);
+        setTimeout(() => {
+            console.log(`Upload completed of ${filename} to ${url}`);
+            let response = "File uploaded to " + url;
+            resolve(response);
+        }, 2000);
+    });
+}
+
+
+
+
+async function excec(){
+
+   try{
+    console.log("Execution started");
+    const downloadedData = await downloadFile("http://example.com/file");
+    console.log("Downloaded Data:", downloadedData);
+
+    const writeResponse = await writeFile(downloadedData, "localfile.txt");
+    console.log("Write Status:", writeResponse);
+
+    const uploadResponse = await uploadFile("localfile.txt", "http://example.com/upload");
+    console.log("Upload Response:", uploadResponse);
+
+    return uploadResponse;
+   }catch(error){
+       console.error("Error occurred:", error);
+   }
+}
+
+
+excec().then((v)=>{
+    console.log("All operations completed successfully:",v);
+});
+
+
+
+
+
+
+
+//async function ek aisi function hai jo async keyword ke sath declare ki jati hai
+
+//async function hamesha ek promise return karti hai
+
+//agar non-promise value return ki jati hai to,ek brand new prominse return hota hai jo us value ke sath resolve hota hai aur state fulfilled hota hai
+
+//agar function ek value return karta hai, to promise us value ke sath resolve hoga
+
+//agar function ek exception throw karta hai, to promise us exception ke sath reject hoga
+
+//async function me await expression ho sakta hai jo async function ki execution ko pause karta hai aur passed promise ke resolve ya reject hone ka intezar karta hai
+
+
+//agar normal promise return hota hai to wo promise hi return hota hai
+
+
+//we only await on promises object.whenever that promise is fulfilled or rejected then if the main thread is empty then we return to that async function and continue the execution from where it was paused with the resolved value or rejected value
+
+//await sirf async function ke andar hi use kiya ja sakta hai
+
+//await code ko intezar karne ke liye banata hai jab tak promise resolve nahi hota aur resolved value ko return karta hai
+
+//agar promise reject hota hai, to await expression rejected value ko throw karta hai
+
+
+//async function internally uses generator iterator and promise to handle asynchronous operations in a more synchronous manner
+
+//u do not need to manually handle the iterator and promise chaining as shown in the previous example with generator functions
+
+//async await makes the code more readable and easier to understand
+
+
+
+
+
+
+
+
+
+//async function is a function that is declared with the async keyword
+
+//async function always returns a promise
+
+//if the function returns a value, the promise will be resolved with that value
+
+//if the function throws an exception, the promise will be rejected with that exception 
+
+//async function can contain await expression that pauses the execution of the async function and waits for the passed promise to resolve or reject
+
+//await can only be used inside an async function
+
+//await makes the code wait until the promise is resolved and returns the resolved value
+
+//if the promise is rejected, the await expression throws the rejected value
+
+
+
+
+
+
+
+
+function downloadFile(url) {
+    return new Promise((resolve, reject) => {
+        console.log(`Starting download from ${url}...`);
+        setTimeout(() => {
+            let data="some data from " + url;
+            resolve(data);      
+        }, 2000);
+        });
+    }
+
+
+function writeFile(data, filename) {
+    return new Promise((resolve, reject) => {
+        console.log(`Starting to write data to ${filename}...`);
+        setTimeout(() => {
+            console.log(`Writing completed to ${filename}`);
+            let status = "success";
+            resolve(status);
+        }, 2000);
+    });
+}
+
+
+function uploadFile(filename, url) {
+    return new Promise((resolve, reject) => {
+        console.log(`Starting upload of ${filename} to ${url}...`);
+        setTimeout(() => {
+            console.log(`Upload completed of ${filename} to ${url}`);
+            let response = "File uploaded to " + url;
+            resolve(response);
+        }, 2000);
+    });
+}
+
+
+
+
+async function excec(){
+
+   try{
+    console.log("Execution started");
+    const downloadedData = await downloadFile("http://example.com/file");
+    console.log("Downloaded Data:", downloadedData);
+
+    const writeResponse = await writeFile(downloadedData, "localfile.txt");
+    console.log("Write Status:", writeResponse);
+
+    const uploadResponse = await uploadFile("localfile.txt", "http://example.com/upload");
+    console.log("Upload Response:", uploadResponse);
+
+    return uploadResponse;
+   }catch(error){
+       console.error("Error occurred:", error);
+   }
+}
+
+
+excec().then((v)=>{
+    console.log("All operations completed successfully:",v);
+});
+
+
+    

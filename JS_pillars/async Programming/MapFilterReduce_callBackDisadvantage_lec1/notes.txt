@@ -1,0 +1,208 @@
+A Higher-Order Function (HOF) in JavaScript is a function that does at least one of the following:
+
+Takes another function as an argument (callback function).
+
+Returns another function as its result.
+
+
+
+
+
+
+
+
+🔹 Example 1: Function taking another function (callback)
+
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+function processUserInput(callback) {
+  let name = "Aadarsh";
+  return callback(name);
+}
+
+console.log(processUserInput(greet));
+// Output: Hello, Aadarsh!
+
+
+Here, processUserInput is a higher-order function because it takes greet as an argument.
+
+
+
+
+
+
+
+
+function multiplier(factor) {
+  return function (number) {
+    return number * factor;
+  };
+}
+const triple = multiplier(3);
+console.log(triple(5)); // 15
+
+
+
+
+
+
+
+
+
+
+🔹 Real-life JavaScript Examples of HOFs:
+
+map()
+filter()
+reduce()
+forEach()
+
+
+const numbers = [1, 2, 3, 4, 5];
+
+const doubled = numbers.map(function (num) {
+  return num * 2;
+});
+
+console.log(doubled);
+
+// Output: [2, 4, 6, 8, 10]
+
+// The map method creates a new array populated with the results of calling a provided function on every element in the calling array.
+
+// It does not modify the original array.
+
+//working
+
+// The map method works by iterating over each element in the original array and applying the provided function to each element.
+// It collects the results of these function calls into a new array, which is then returned as the result of the map method.
+
+
+//array.map(callback(currentValue, index, array), thisArg);
+
+// The map method can take an optional second argument, thisArg, which is used as the this value for the callback function.
+
+// If thisArg is not provided, undefined is used as the this value.
+
+//example 2
+const arr = [1, 2, 3, 4, 5];
+const thisValue = { multiplier: 2 };
+
+const doubledd = arr.map(function (num) {
+  return num * this.multiplier;
+}, thisValue);
+
+console.log(doubledd);
+// Output: [2, 4, 6, 8, 10]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//array.reduce(callback, initialValue);
+
+
+// callback → a function that runs on every element.
+
+// initialValue → optional starting value for accumulation.
+
+
+//🔹 How it Works Internally
+
+    // The callback function in reduce has 4 parameters:
+    // 1. accumulator: The accumulated value previously returned in the last invocation of the callback, or initialValue, if supplied.
+    // 2. currentValue: The current element being processed in the array.
+    // 3. currentIndex (optional): The index of the current element being processed in the array.
+    // 4. array (optional): The array reduce was called upon.
+
+    // The reduce method processes each element of the array from left to right, applying the callback function and updating the accumulator with the returned value.
+
+    // This continues until all elements have been processed, and the final value of the accumulator is returned as the result of the reduce method.
+
+    // Example:
+    const numbers = [1, 2, 3, 4, 5];
+    const sum = numbers.reduce((acc, curr) => acc + curr, 0);
+    console.log(sum); // Output: 15
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // filter
+
+
+// filter() in JavaScript
+
+// 👉 filter() is a higher-order function available for arrays.
+// 👉 It creates a new array containing only those elements from the original array that pass a condition (the test function).
+// 👉 It does not change the original array.
+
+
+
+//working explain
+
+// The filter method works by iterating over each element in the original array and applying the provided test function to each element.
+// If the test function returns true for an element, that element is included in the new array.
+// If it returns false, the element is excluded.
+
+// In the example below, we use filter to create a new array containing only the even numbers from the original array.
+
+
+
+
+
+//example 1
+
+const arr = [1, 2, 3, 4, 5];
+
+const even = arr.filter(function (num) {
+  return num % 2 === 0;
+});
+
+console.log(even); // Output: [2, 4]
+
+
+
+
+
+//array.filter(callback(element, index, array), thisArg)
+
+// The filter method can take an optional second argument, thisArg, which is used as the this value for the callback function.
+
+
+
+
+const context = { threshold: 2 };
+const numbers = [1, 2, 3, 4, 5];
+const evenNumbers = numbers.filter(function (num) {
+  return (num % 2 === 0) && (num > this.threshold);
+}, context );
+
+console.log(evenNumbers);
+// Output: [4]

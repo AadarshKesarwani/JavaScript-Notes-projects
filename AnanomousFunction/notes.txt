@@ -1,0 +1,122 @@
+🔹 Anonymous Function Kya Hai?
+
+👉 JavaScript mai Anonymous Function wo function hota hai jiska naam nahi hota.
+Normal function mai hum function ko ek naam dete hain (e.g. function add(){}),
+lekin anonymous function mai bas function likhte hain bina naam ke.
+
+Isko mostly tab use kiya jata hai jab:
+
+Function ek hi jagah use hona hai (one-time use).
+
+Callback ke liye (jaise setTimeout, event handling, array methods).
+
+Variable mai function ko assign karna hai.
+
+
+
+                    SYNTAX
+
+function () {
+   // code
+}
+⚠️ Lekin dikkat ye hai ki bina naam ka function aise akela likha to error dega,
+isliye use hamesha variable ya parameter mai assign karna padta hai.
+
+
+
+
+
+
+🔹 Example 1: Variable mai assign karna
+let sum = function(a, b) {
+  return a + b;
+};
+
+console.log(sum(5, 3)); // 8
+
+Yaha function(a, b){} anonymous hai.
+Isko sum variable ke andar store kar diya.
+
+
+
+
+
+
+🔹 Example 2: Callback ke liye
+setTimeout(function() {
+  console.log("Hello after 2 seconds!");
+}, 2000);
+
+
+Yaha setTimeout ke andar anonymous function diya gaya hai.
+2 seconds ke baad ye function run ho jayega.
+
+
+
+
+
+
+
+
+
+
+
+.
+
+🔹 Example 3: Array methods mai
+let numbers = [1, 2, 3, 4];
+
+let squares = numbers.map(function(num) {
+  return num * num;
+});
+
+console.log(squares); // [1, 4, 9, 16]
+
+
+Yaha map() ke andar ek anonymous function diya hai jo har element ka square return karta hai.
+
+
+
+
+
+
+
+
+🔹 Difference b/w Named Function aur Anonymous Function
+// Named function
+function greet() {
+  console.log("Hello");
+}
+
+// Anonymous function
+let greet2 = function() {
+  console.log("Hello");
+};
+
+
+👉 Named function ka apna naam hota hai (greet)
+👉 Anonymous function ko variable ya argument ke through call karna padta hai.
+
+
+
+
+
+
+
+
+🔹 Relation with Arrow Function
+
+Arrow functions (()=>{}) bhi basically anonymous hote hain,
+bas unka syntax chhota aur modern hai.
+
+Example:
+
+let multiply = (a, b) => a * b;
+console.log(multiply(4, 5)); // 20
+
+
+
+
+
+
+

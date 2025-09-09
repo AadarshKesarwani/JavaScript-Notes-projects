@@ -1,0 +1,273 @@
+1. Prototype Kya Hota Hai?
+
+
+
+JavaScript ek prototype-based language hai (Java, C++ jaise class-based language ke alag).
+
+Har object ke paas ek hidden property hoti hai → [[Prototype]].
+
+Ye [[Prototype]] ek aur object ko point karta hai, jisme kuch properties aur methods defined hote hain.
+
+Isko simple language me samjho:
+👉 Prototype = Object ka parent ya blueprint.
+
+
+
+
+**********************************************************************************************************
+
+
+
+
+
+2. Prototype Chain Kaise Kaam Karti Hai?
+
+
+
+Agar tum ek property ya method access karte ho:
+
+Pehle JavaScript object ke andar check karegi.
+
+Agar waha nahi mila → uske [[Prototype]] (parent) me search karegi.
+
+Agar waha bhi nahi mila → parent ke prototype (grandparent) tak jaayegi.
+
+Ye process chalti rahegi, jab tak top-level prototype (Object.prototype) tak nahi pahunch jaata.
+
+Agar kahi bhi nahi mila → undefined return hota hai.
+
+👉 Is process ko kehte hain prototype chain.
+
+
+
+**********************************************************************************************************
+
+
+
+
+Function & Prototype (Important)
+
+
+Jab bhi tum ek function banate ho, JS automatically uske saath ek prototype object banati hai.
+Aur agar tum us function ko new ke saath use karke object banao, to wo objects us function ke prototype se link ho jaate hain.
+
+
+function Person(name) {
+  this.name = name;
+}
+
+// prototype par ek method add kar diya
+Person.prototype.sayHello = function() {
+  console.log("Hi, my name is " + this.name);
+};
+
+let p1 = new Person("Aadarsh");
+let p2 = new Person("Rohit");
+
+p1.sayHello();  // "Hi, my name is Aadarsh"
+p2.sayHello();  // "Hi, my name is Rohit"
+
+
+
+👉 Yaha:
+
+Person.prototype me sayHello() method define kiya.
+
+p1 aur p2 ke objects me directly sayHello nahi tha.
+
+But unka prototype (Person.prototype) me tha → isiliye dono use kar paaye.
+
+
+
+**********************************************************************************************************
+
+
+Prototype Chain Diagram
+
+
+p1 --> Person.prototype --> Object.prototype --> null
+
+
+p1 ka prototype = Person.prototype
+Person.prototype ka prototype = Object.prototype]
+Aur Object.prototype ka prototype = null (end of chain)
+
+
+
+
+
+**********************************************************************************************************
+
+🔹 Class & Prototype Relation
+
+JavaScript me classes internally prototype ka use karti hain. Matlab, jab tum class ke andar koi method likhte ho, wo method actually class ke prototype object me store hota hai — na ki har object me alag se.
+
+Iska fayda ye hai ki memory efficient rahe:
+
+Properties (like name, age) → har object me alag store hoti hain.
+
+Methods (like greet()) → prototype me ek hi baar banti hain, aur sab objects usse use kar lete hain.
+
+
+
+
+class Person {
+    constructor(name, age) {
+        this.name = name;   // property (instance ke andar)
+        this.age = age;
+    }
+
+    // ye method actually Person.prototype ke andar jata hai
+    greet() {
+        console.log(`Hello, my name is ${this.name} and I am ${this.age} years old.`);
+    }
+}
+
+// Object bana rahe hain
+let p1 = new Person("Aadarsh", 20);
+let p2 = new Person("Ravi", 22);
+
+// method call
+p1.greet();  // Hello, my name is Aadarsh and I am 20 years old.
+p2.greet();  // Hello, my name is Ravi and I am 22 years old.
+
+// check prototype
+console.log(p1.__proto__ === Person.prototype);  // true
+console.log(Person.prototype.greet);             // [Function: greet]
+
+
+
+
+🔹 Breakdown
+
+Jab tum new Person("Aadarsh", 20) likhte ho:
+
+ek naya object banta hai.
+
+this.name aur this.age us object me set ho jate hain.
+
+us object ka __proto__ → Person.prototype ko point karega.
+
+Jab tum p1.greet() call karte ho:
+
+JS pehle p1 object ke andar greet dhundhega.
+
+Milta nahi → uske prototype (Person.prototype) me jaayega.
+
+Wahan function mila → execute ho jayega.
+
+
+
+
+**********************************************************************************************************
+
+
+
+🔹 __proto__ Kya Hota Hai?
+
+Definition:
+
+__proto__ ek reference (pointer) hai jo ek object ko uske prototype (parent object) se link karta hai.
+
+Matlab ye batata hai ki ye object kis "blueprint" se bana hai ya uske parent ke methods/properties kaha milege.
+
+
+
+
+let obj = { name: "Aadarsh" };
+
+console.log(obj.__proto__);
+
+
+👉 Output:
+
+[Object: null prototype] {
+  constructor: [Function: Object],
+  hasOwnProperty: [Function: hasOwnProperty],
+  toString: [Function: toString],
+  ...
+}
+
+
+
+Yahaan obj ke paas apna name property hai.
+Lekin toString() ya hasOwnProperty() uske andar nahi hai.
+Woh uske prototype (Object.prototype) me defined hai.
+Aur us prototype ko access karne ke liye __proto__ use hota hai.
+
+
+
+
+**********************************************************************************************************
+
+
+🔹 Prototype Chain with __proto__
+
+
+let arr = [1, 2, 3];
+
+console.log(arr.__proto__);          // Array.prototype
+console.log(arr.__proto__.__proto__); // Object.prototype
+console.log(arr.__proto__.__proto__.__proto__); // null (end of chain)
+
+
+
+👉 Explanation:
+
+arr.__proto__ → Array.prototype
+
+arr.__proto__.__proto__ → Object.prototype
+
+arr.__proto__.__proto__.__proto__ → null
+
+Matlab har object last me Object.prototype ko inherit karta hai.
+Aur chain end hoti hai null par.
+
+
+
+**********************************************************************************************************
+
+
+🔹 Relation with prototype
+
+
+
+⚡ Ye point important hai:
+
+prototype:
+
+Ye ek property hoti hai function ke upar.
+
+Sirf constructor functions / classes ke paas hota hai.
+
+Iske andar hum methods define karte hain jo naye banne wale objects me share hote hain.
+
+__proto__:
+
+Ye har object instance ke paas hota hai.
+
+Ye uske constructor ke prototype ko point karta hai.
+
+
+
+
+
+
+**********************************************************************************************************
+
+Object.create() in JavaScript
+🔹 Definition
+
+Object.create() ek method hai jo naya object banata hai aur uske prototype ko manually set karne deta hai.
+Matlab, tum ek object dusre object ko as a prototype use karke bana sakte ho.
+
+
+
+🔹 Syntax
+
+Object.create(proto, propertiesObject)
+
+
+proto → wo object jo naye object ka prototype banega.
+
+propertiesObject (optional) → extra properties define karne ke liye

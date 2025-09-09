@@ -1,0 +1,140 @@
+ 🔹 Higher Order Function (HOF) Kya Hota Hai?
+
+👉 Definition:
+Wo function jo ya to ek function ko as input (argument) leta hai
+ya phir ek function ko return karta hai
+use Higher Order Function kehte hai.
+
+Matlab, functions ko value ki tarah treat karna (jaise number, string, array ko karte ho) – yahi concept hai.
+
+
+
+
+
+
+
+function greet(name){
+    return "Hello " +name;
+}
+
+function higherOrder(fn){
+    return fn("Aadarsh");
+}
+console.log(higherOrder(greet));  //Hello Aadarsh
+
+
+
+
+function outer() {
+  return function inner() {
+    return "I am inner function";
+  };
+}
+
+let result = outer();  // outer() ek function return karega
+console.log(result()); // Output: I am inner function
+
+
+
+
+
+
+
+//map
+
+let nums = [1, 2, 3, 4];
+
+let doubled = nums.map(function(n) {
+  return n * 2;
+});
+console.log(doubled); // [2, 4, 6, 8]
+
+
+
+
+
+
+
+//filtre
+
+let even = nums.filter(function(n) {
+  return n % 2 === 0;
+});
+console.log(even); // [2, 4]
+
+
+
+
+
+
+
+let sum = nums.reduce(function(acc, n) {
+  return acc + n;
+}, 0);
+
+console.log(sum); // 10
+
+
+
+
+
+
+
+
+🔹 Why Useful?
+
+Code short aur readable ban jata hai.
+
+Reusability badh jati hai (ek function ko baar-baar use kar sakte ho).
+
+Ye functional programming ka base hai.
+
+
+
+
+
+
+
+
+⚡️ Shortcut Definition for Exams/Interviews:
+
+A Higher Order Function is a function that takes another function as an argument OR returns a function as outpu
+
+
+
+
+
+👉 Callback Queue aur Event Loop — yehi JavaScript ka “magic” hai jo use asynchronous banata hai.
+
+
+
+1. JavaScript ka Nature
+
+JavaScript ek single-threaded language hai.
+Matlab ek time par ek hi kaam execute karta hai.
+
+Lekin fir bhi hum setTimeout, promises, API calls kar sakte hain bina program ko roke.
+
+Ye kaam hota hai Callback Queue + Event Loop ki wajah se.
+
+2. Call Stack
+
+Sabse pehle, jo bhi code likha hota hai (normal functions, variables), vo Call Stack mai run hota hai.
+
+Call Stack ek stack data structure hai (LIFO).
+
+Example:
+
+function a() { console.log("A"); }
+function b() { a(); }
+b();
+
+
+Execution order:
+
+b() push → run → inside b, a() push → run → pop a → pop b.
+
+
+
+
+

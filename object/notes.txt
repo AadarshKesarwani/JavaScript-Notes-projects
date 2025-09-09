@@ -1,0 +1,247 @@
+🔹 Object Kya Hota Hai?
+
+Object ek collection of key-value pairs hota hai.
+
+Key (ya property name) → hamesha string ya symbol hoti hai.
+
+Value → kuch bhi ho sakta hai (number, string, boolean, array, function, dusra object).
+
+👉 Matlab object ek real-world entity ko represent karne ka tarika hai.
+
+
+
+
+
+
+
+
+
+
+🔹 Object ka Syntax
+let objectName = {
+  key1: value1,
+  key2: value2,
+  key3: value3
+};
+
+Example:
+let person = {
+  name: "Aadarsh",
+  age: 20,
+  isStudent: true
+};
+
+
+
+
+
+
+
+
+
+
+🔹 Object ko Access karna
+
+1. Dot Notation
+console.log(person.name); // "Aadarsh"
+
+
+
+2. Bracket Notation
+console.log(person["age"]); // 20
+
+👉 Useful jab property name space ya variable ke andar ho.
+
+
+
+
+
+
+
+
+
+
+
+
+🔹 Adding & Modifying Properties
+
+person.city = "Prayagraj"; // new property add
+person.age = 21;           // update existing property
+console.log(person);
+
+
+
+🔹 Deleting Properties
+
+delete person.isStudent;
+console.log(person);
+
+
+
+
+
+
+
+
+
+
+🔹 Object Methods (Functions as Value)
+
+Object ke andar function ho to use method kehte hain.
+
+let person = {
+  name: "Aadarsh",
+  age: 20,
+  greet: function() {
+    console.log("Hello, my name is " + this.name);
+  }
+};
+
+person.greet(); // Hello, my name is Aadarsh
+
+
+👉 this keyword current object ko refer karta hai.
+
+
+
+
+
+
+
+
+
+
+
+🔹 Looping over Objects
+
+1. for...in
+for (let key in person) {
+  console.log(key, person[key]);
+}
+
+2. Object.keys() → keys array
+console.log(Object.keys(person)); // ["name", "age", "greet"]
+
+3. Object.values() → values array
+console.log(Object.values(person)); // ["Aadarsh", 20, ƒ]
+
+4. Object.entries() → [key, value] pairs
+console.log(Object.entries(person));
+// [["name","Aadarsh"], ["age",20], ["greet",ƒ]]
+
+
+
+
+
+
+
+
+🔹 Nested Objects (Object ke andar Object)
+let student = {
+  name: "Aadarsh",
+  marks: {
+    maths: 90,
+    science: 85
+  }
+};
+
+console.log(student.marks.maths); // 90
+
+
+
+
+
+
+🔹 5. Object.freeze(obj)
+
+👉 Object ko completely lock kar deta hai.
+
+❌ Add new property not allowed
+
+❌ Delete property not allowed
+
+❌ Modify property not allowed
+
+
+
+let user = {name: "Aadarsh"};
+Object.freeze(user);
+user.name = "Kesarwani"; // ❌ change nahi hoga
+console.log(user); // {name: "Aadarsh"}
+
+
+
+
+
+
+🔹 6. Object.seal(obj)
+
+
+👉 Object ko seal karta hai.
+
+❌ New property add/delete not allowed
+
+✅ Existing property modify allowed
+
+let user = {age: 20};
+Object.seal(user);
+user.age = 21;   // allowed
+user.city = "Prayagraj"; // not allowed
+console.log(user); // {age: 21}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+🔹 Object vs Array
+
+Array → ordered list of values (index-based)
+
+Object → unordered key-value pairs
+
+Example:
+
+let arr = ["apple", "mango"];
+let obj = {fruit1: "apple", fruit2: "mango"};
+
+
+
+
+
+
+
+
+
+
+
+🔥 Summary
+
+Object = key-value pairs
+
+Access = dot notation / bracket notation
+
+Functions inside objects = methods
+
+Looping = for...in, Object.keys, Object.values, Object.entries
+
+Important utilities = assign, freeze, seal, hasOwnProperty

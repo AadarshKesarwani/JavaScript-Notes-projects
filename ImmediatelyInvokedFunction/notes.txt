@@ -1,0 +1,73 @@
+🔹 IIFE Kya hai?
+
+IIFE ek function hota hai jo turant (immediately) execute ho jata hai jaise hi usse define karte ho.
+Normal function ko call karne ke liye functionName() likhna padta hai, lekin IIFE automatically chal jata hai.
+
+
+
+
+🔹 Syntax
+(function () {
+    console.log("IIFE executed!");
+})();
+
+
+⚡ Yaha () ka use bahut important hai:
+
+Pehle function ko parenthesis me likha → (function(){...})
+
+Isse JavaScript samajhta hai ki ye ek function expression hai (function declaration nahi).
+
+Uske baad ek aur () lagaya → (...)
+
+Ye us function ko immediately invoke (call) karta hai.
+
+
+
+
+(function () {
+    let x = 10;
+    console.log("Value of x:", x);
+})(); 
+
+// Output: Value of x: 10
+
+
+
+
+
+(function (a, b) {
+    console.log("Sum:", a + b);
+})(5, 7);
+
+// Output: Sum: 12
+
+
+
+
+
+(() => {
+    console.log("Arrow IIFE running...");
+})();
+
+
+
+
+
+
+
+
+
+👉 Simple shabdon me:
+IIFE ek self-executing function hai jo immediately run hota hai aur mostly use hota hai variables ko isolate rakhne ke liye taaki wo global scope me leak na kare.
+
+
+
+
+
+
+
+
+
+
+

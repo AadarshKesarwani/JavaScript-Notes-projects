@@ -1,0 +1,25 @@
+setTimeOut(function , timeInMilliSec)
+
+
+it is not a native code of js
+
+The setTimeout function is used to delay the execution of a function by a specified amount of time (in this case, 2000 milliseconds or 2 seconds). However, the code outside of the setTimeout function continues to execute immediately, demonstrating the asynchronous nature of JavaScript.
+
+
+
+setTimeout(() => {
+  console.log("This is executed after 2 seconds");
+}, 2000);
+
+console.log("This is executed immediately");
+
+
+
+
+
+
+
+
+
+
+

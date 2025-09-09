@@ -1,0 +1,104 @@
+🔹 call() kya karta hai?
+
+Jab hum ek function banate hain to uske andar this keyword hota hai.
+
+Normally this current object ko point karta hai, lekin kabhi-kabhi hume manually decide karna padta hai ki this kisko refer kare.
+
+Uske liye hum call() method use karte hain.
+
+👉 Simple words mein: call() function ko turant invoke karta hai aur this ka context (yaani function ke andar this) manually set karta hai.
+
+
+
+
+
+
+
+🔹 Syntax:
+
+functionName.call(thisArg, arg1, arg2, ...);
+
+
+thisArg → function ke andar this kis object ko point karega.
+arg1, arg2, ... → normal function arguments.
+
+
+
+
+
+
+
+🔹 Example 1: Simple call() Usage
+
+function greet(message) {
+    console.log(message + ", " + this.name);
+}
+
+const person1 = { name: "Aadarsh" };
+const person2 = { name: "Rohit" };
+
+greet.call(person1, "Hello");   // Hello, Aadarsh
+greet.call(person2, "Hi");      // Hi, Rohit
+
+
+👉 Yaha greet ek normal function hai. Humne call() ka use karke decide kiya ki this kis object ko point kare (person1 ya person2).
+
+
+
+***************************************************************************************************************************************************************
+
+
+🔹 apply() Method in JavaScript
+
+
+
+apply() bhi call() jaisa hi hota hai, difference bas arguments pass karne ke tareeke me hai.
+
+call() me arguments comma separated pass karte ho.
+
+apply() me arguments array (ya array-like object) ke form me pass karte ho.
+
+
+
+
+
+📌 Syntax
+
+func.apply(thisArg, [argsArray])
+
+
+
+
+📖 Example 1: Normal Function with apply()
+
+function greet(city, country) {
+    console.log(`Hello, my name is ${this.name}. I live in ${city}, ${country}`);
+}
+
+const person = { name: "Aadarsh" };
+
+greet.apply(person, ["Ghaziabad", "India"]);
+
+
+
+
+
+
+
+
+📖 Example 2: Difference b/w call() and apply()
+
+function intro(skill1, skill2) {
+    console.log(`${this.name} knows ${skill1} and ${skill2}`);
+}
+
+const student = { name: "Aadarsh" };
+
+intro.call(student, "JavaScript", "C++");   // call me comma separated
+intro.apply(student, ["JavaScript", "C++"]); // apply me array
+
+
+✅ Output:
+
+Aadarsh knows JavaScript and C++
+Aadarsh knows JavaScript and C++

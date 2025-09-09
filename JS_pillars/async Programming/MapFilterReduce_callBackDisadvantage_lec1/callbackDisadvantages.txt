@@ -1,0 +1,64 @@
+Callback Hell (Pyramid of Doom)
+
+When you have many nested callbacks (one inside another), the code becomes messy and hard to read.
+
+Example:
+
+
+
+doTask1(function(result1) {
+  doTask2(result1, function(result2) {
+    doTask3(result2, function(result3) {
+      doTask4(result3, function(result4) {
+        console.log("Done!");
+      });
+    });
+  });
+});
+
+
+
+
+
+
+2. Hard to Read & Maintain
+
+Nested callbacks make debugging and understanding the flow very difficult.
+
+If one callback fails, it's not obvious where the error came from.
+
+
+
+
+
+3. Inversion of Control
+
+When you give your callback to another function, you lose control.
+
+You must trust that function to call your callback correctly (only once, with the right data).
+
+If the library is buggy, your code may misbehave
+
+
+
+
+
+
+🔹 Callback with Razorpay SDK (Inversion of Control)
+
+Razorpay JS SDK aise kaam karta hai ki tumhe ek callback dena padta hai handler ke naam se, jisme payment success hone ke baad woh function tumhara callback call karega:
+
+
+
+👉 Yaha dikkat kya hai?
+
+Tumne apna callback handler Razorpay ko de diya.
+
+Ab control tumhare paas nahi hai — Razorpay decide karega kab us callback ko call karna hai.
+
+Agar SDK bugged hai aur callback ko do baar call kar de, tumhara code galat behave karega (jaise 2 baar success message ya 2 baar database entry).
+
+Agar woh callback ko bilkul hi call na kare, tumhari app freeze ho jayegi.
+
+Isko hi kehte hai Inversion of Control — tumne apna control ek external library ke hawale kar diya.
+

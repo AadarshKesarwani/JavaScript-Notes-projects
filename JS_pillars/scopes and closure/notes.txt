@@ -1,0 +1,527 @@
+🔥 Scopes in JavaScript
+
+Scope ka matlab hota hai variable/function kahan tak accessible hai (visibility).
+JavaScript mein mainly 3 types of scope hote hain:
+
+
+
+
+
+🔹 JavaScript: Compiled ya Interpreted?
+
+Purane time (90s ke browsers) me JS ek interpreted language thi. Matlab:
+
+Code line by line parse hota aur directly execute hota.
+
+Is wajah se performance slow thi.
+
+👉 Lekin modern browsers (V8 - Chrome, Node.js | SpiderMonkey - Firefox | JavaScriptCore - Safari) JS ko Just-In-Time (JIT) Compilation ke through run karte hain.
+Ye ek hybrid hai: interpretation + compilation.
+
+
+
+1. Parsing Phase
+
+Sabse pehle JS engine tumhara source code padhta hai.
+
+Usko tokens me todta hai (lexical analysis).
+
+Phir Abstract Syntax Tree (AST) banata hai.
+👉 AST ek tree structure hota hai jo code ka grammatical structure represent karta hai.
+
+
+
+
+
+
+🔹 Lexical Analysis (Phase of Compiler/Interpreter)
+
+👉 Jab hum koi program likhte hain (for example JavaScript code), wo sirf ek string of characters hota hai.
+Compiler/Interpreter ke liye pehle us code ko samajhna padta hai.
+
+Is process ko Lexical Analysis kehte hain.
+
+🔹 Process of Lexical Analysis
+
+Source Code (humara likha hua code) → character by character padha jata hai.
+
+Usse Tokens banaye jate hain.
+
+Token = smallest meaningful unit of a program.
+
+Ye kaam ek program karta hai jise Lexical Analyzer / Lexer / Scanner bolte hain.
+
+🔹 Example
+let x = 10 + 20;
+
+
+Is code ko lexer kaise dekhega?
+Wo isse tokens mein tod dega:
+
+let → Keyword
+
+x → Identifier
+
+= → Operator
+
+10 → Literal (number)
+
++ → Operator
+
+20 → Literal (number)
+
+; → Punctuation
+
+🔹 Role of Lexical Analysis
+
+Remove whitespace & comments (compiler ke liye ye kaam ke nahi hote).
+
+Tokens generate karna.
+
+Error detect karna (agar koi unknown symbol aa gaya toh error throw karega).
+
+Ye tokens next stage ko diye jate hain: Syntax Analysis (Parsing).
+
+🔹 In JavaScript (JIT Compilation Context)
+
+Jab JS engine (V8, SpiderMonkey etc.) code run karta hai:
+
+Pehle Lexical Analysis hota hai → code ko tokens mein todta hai.
+
+Fir tokens se AST (Abstract Syntax Tree) banata hai.
+
+Fir AST se bytecode banta hai.
+
+Fir JIT compiler optimize karke machine code generate karta hai.
+
+⚡ Simple bolun to:
+Lexical Analysis = code ko tokens mein todna → jo compiler/engine easily samajh sake.
+
+
+
+
+
+2. Bytecode Generation
+
+AST ko interpreter (Ignition in V8) ek intermediate form mai convert karta hai → Bytecode.
+
+Bytecode = ek compact, low-level instructions jo directly machine code nahi hote but easy to execute hote hain.
+
+3. Execution
+
+Interpreter (Ignition) bytecode ko line by line execute karta hai.
+
+Agar code simple aur ek baar run hone wala hai → sirf interpreter execute karega.
+
+4. Optimization (JIT Compilation)
+
+Agar code bar-bar run ho raha hai (hot code) → engine detect karega.
+
+Fir bytecode ko ek JIT Compiler (TurboFan in V8) optimize karke Machine Code mai convert karega.
+
+Machine code direct CPU pe run hota hai → sabse fast execution.
+
+Isko engine cache karta hai → agle run me aur bhi fast hoga.
+
+5. De-Optimization
+
+Kabhi kabhi JIT compiler assumptions pe based optimize karta hai.
+
+Agar assumptions galat ho gaye (e.g., datatype change ho gaya) → engine wapas interpreter mode me switch kar leta hai.
+Isko de-optimization bolte hain.
+
+
+
+
+
+
+
+
+
+                           SCOPE RESOLUTION
+
+
+
+JavaScript mein scope resolution ka matlab hota hai ki ek variable ya function ko use karte waqt JavaScript engine uska value kahan se le ye decide kaise karta hai.
+
+Yaani "engine kis scope (block/function/global) se variable uthayega" — is process ko scope resolution kehte hain.
+
+
+
+
+
+
+
+🔹 Types of Scopes in JavaScript
+
+
+
+Global Scope
+
+Jo variable kisi bhi function/block ke bahar declare hota hai.
+Har jagah access hota hai (agar uska naam overlap na kare).
+
+
+let x = 10;  // Global scope
+
+function show() {
+  console.log(x); // 10 (from global)
+}
+show();
+
+
+
+
+
+
+
+
+
+Function Scope
+
+
+Function ke andar declare variable sirf us function ke andar hi accessible hote hain.
+
+var, let, const sab ke rules alag hote hain, lekin function ke andar bane variables bahar se access nahi hote.
+
+a variable declared with var inside a func can be used anywhere inside a code. it will not throw any error
+
+
+function test() {
+  let y = 20; // Function scope
+  console.log(y); 
+}
+test();
+// console.log(y); ❌ Error: y is not defined
+
+
+
+
+
+
+
+
+
+
+
+Block Scope (ES6 ke baad)
+
+{} curly braces ke andar declare kiya gaya variable agar let ya const se hai, to wo sirf us block ke andar hi accessible hai.
+
+var block scoped nahi hota.
+
+
+
+
+{
+  let a = 5;
+  const b = 6;
+  var c = 7;
+}
+// console.log(a); ❌ not defined
+// console.log(b); ❌ not defined
+console.log(c); ✅ 7
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Lexical Scope
+
+Jab function ek dusre ke andar banta hai, to inner function outer function ke variables ko access kar sakta hai (closure ka base).
+
+
+
+function outer() {
+  let m = 100;
+  function inner() {
+    console.log(m); // 100 (lexical scope: inner can access outer variables)
+  }
+  inner();
+}
+outer();
+
+
+
+
+
+
+
+
+
+
+
+
+
+🔹 Auto Global in JavaScript
+
+Auto global ka concept mainly tab aata hai jab aap bina var, let, ya const keyword ke variable declare kar dete ho.
+
+Is case mein wo variable automatically Global Scope mein create ho jata hai (chahe aap function ke andar hi kyu na ho).
+Isliye ise Auto Global Variable kehte hain.
+
+
+function test() {
+    x = 10;  // no var/let/const used
+}
+
+test();
+
+console.log(x); // ✅ 10 (auto global ban gaya)
+
+
+
+👉 Yaha x ko humne function ke andar banaya lekin bina var/let/const ke.
+👉 JavaScript engine ise automatically global variable bana deta hai.
+
+
+⚠️ Problem (Why Dangerous?)
+
+Agar accidentally variable declare karna bhool jao, wo global ban jayega aur dusre code ko overwrite kar sakta hai.
+
+Debug karna mushkil ho jata hai.
+
+"Strict Mode" me ye error throw karega.
+
+
+
+
+
+
+
+🔒 Strict Mode Example:
+
+"use strict";
+
+function test() {
+    y = 20; // ❌ Error: y is not defined
+}
+
+test();
+
+
+
+
+👉 Strict mode ke andar auto global allowed nahi hai.
+
+✅ Best Practice:
+Always use let, const, or var to declare variables.
+Avoid auto global, kyunki ye bugs create karta hai.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+🔹 Scope Resolution Process (Engine ka kaam)
+
+Jab JS engine ko ek variable chahiye hota hai (for example console.log(x)), to wo steps mai search karta hai:
+
+Current block/function scope me dekhta hai.
+
+Agar nahi mila → parent scope (lexical scope) me dekhta hai.
+
+Fir upar upar jaata hai jab tak global scope tak na pahunche.
+
+Agar kahin nahi mila → ❌ ReferenceError.
+
+Isko Scope Chain bolte hain.
+
+
+
+let globalVar = "I am Global";
+
+function outer() {
+  let outerVar = "I am Outer";
+
+  function inner() {
+    let innerVar = "I am Inner";
+    console.log(innerVar);   // ✅ "I am Inner" (current scope)
+    console.log(outerVar);   // ✅ "I am Outer" (parent scope)
+    console.log(globalVar);  // ✅ "I am Global" (global scope)
+  }
+
+  inner();
+}
+
+outer();
+
+
+
+
+
+
+
+
+🔑 Important Points
+
+JavaScript engine lexical scoping follow karta hai (compile time pe decide hota hai ki variable kaunse scope me milega).
+
+Runtime pe bas scope chain ko follow karke variable resolve hota hai.
+
+this ka scope alag concept hai (execution context pe depend karta hai).
+
+
+
+
+
+
+
+
+// 🔹 Hoisting in JavaScript
+
+// Definition:
+// Hoisting ek JavaScript ka mechanism hai jisme variable aur function declarations ko execution se pehle (compile phase me) memory me "lift" kar diya jata hai.
+// Matlab code run hone se pehle hi JS engine variables/functions ke names ko memory me reserve kar leta hai.
+
+
+
+
+// 🔑 Summary
+
+// var → Hoist hota hai (value = undefined)
+
+// let/const → Hoist hote hain, but TDZ me rehte hain (error agar pehle access karein).
+
+// Function Declaration → Fully hoist hoti hai (with body).
+
+// Function Expression / Arrow Function → Sirf variable hoist hota hai (value undefined)
+
+
+
+
+var a;        // declaration hoist hogaya
+console.log(a); // undefined
+a = 10;       // initialization yaha hoti hai
+
+
+
+
+//🔹 Example 2: let / const Hoisting
+
+
+console.log(x); 
+let x = 5;//❌ ReferenceError: Cannot access 'x' before initialization
+
+
+//Kyuki let aur const hoist to hote hain (unka naam memory me store hota hai), lekin wo Temporal Dead Zone (TDZ) me rehte hain jab tak unhe initialize nahi kar dete.
+
+
+
+
+
+
+
+
+
+//🔹 Example 3: Function Hoisting
+
+greet(); // Hello
+
+function greet() {
+  console.log("Hello");//👉 Output: Hello
+}
+
+
+
+
+//🔹 Example 4: Function Expression Hoisting
+
+sayHi(); // ❌ TypeError: sayHi is not a function
+
+var sayHi = function() {
+  console.log("Hi");
+};
+
+//👉 Output: Error
+// Kyuki yaha var hoist hota hai (sirf undefined ke saath), lekin function expression ki value baad me assign hoti hai.
+// To execution time pe sayHi = undefined hota hai.
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 🔹 Temporal Dead Zone (TDZ) in JavaScript
+
+// TDZ ek concept hai jo let aur const variables ke sath hota hai.
+
+
+// 🔹 Why TDZ is Important?
+
+// Avoids accidental access before declaration.
+
+// Makes code predictable (no more undefined due to hoisting).
+
+// Ensures clean scoping with let and const.
+
+
+
+
+
+
+
+
+
+console.log(a); // undefined (hoisting hoti hai)
+var a = 10;
+
+
+console.log(b); // ❌ ReferenceError: Cannot access 'b' before initialization
+let b = 20;
+
+
+console.log(c); // ❌ ReferenceError
+const c = 30;
+
+
+
+function test() {
+  console.log(x);  // ❌ ReferenceError (TDZ active)
+  let x = 5;
+}
+test();
+
+
+
+{
+  // TDZ start (before 'y' is declared)
+  console.log(y);  // ❌ ReferenceError
+  let y = 100;     // Declaration (TDZ end)
+  console.log(y);  // ✅ 100
+}
+ 

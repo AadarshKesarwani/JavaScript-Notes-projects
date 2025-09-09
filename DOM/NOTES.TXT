@@ -1,0 +1,554 @@
+                //DOM
+
+//what is DOM?
+
+
+
+
+
+
+
+//DOM kya hai?
+
+//DOM Document Object Model hai
+
+//DOM HTML aur XML documents ke liye ek programming interface hai
+
+//DOM page ko represent karta hai taaki programs document structure, style, aur content ko change kar sakein
+
+//DOM ek tree-like structure hai jahan har node ek object hai jo document ke ek part ko represent karta hai
+
+//DOM humein document ko JavaScript ke through manipulate karne ki suvidha deta hai
+
+//DOM JavaScript language ka part nahi hai, lekin yeh ek web standard hai jise JavaScript use kar sakta hai
+
+//DOM browser dwara create kiya jata hai jab ek web page load hota hai
+
+//DOM HTML elements, attributes, aur text ko access aur manipulate karne ke liye use hota hai
+
+//DOM dynamic aur interactive web pages banane ke liye use hota hai
+
+//DOM events ko handle karne ke liye use hota hai, jaise clicks aur key presses
+
+//DOM animations aur effects banane ke liye use hota hai
+
+//DOM forms aur user input ko validate karne ke liye use hota hai
+
+//DOM elements aur attributes ko create aur modify karne ke liye use hota hai
+
+//DOM document ko traverse aur search karne ke liye use hota hai
+
+//DOM CSS styles ko create aur manipulate karne ke liye use hota hai
+
+//DOM SVG aur Canvas elements ko create aur manipulate karne ke liye use hota hai
+
+//DOM cookies aur local storage ko create aur manipulate karne ke liye use hota hai
+
+//DOM browser history ko create aur manipulate karne ke liye use hota hai
+
+//DOM URL aur query parameters ko create aur manipulate karne ke liye use hota hai
+
+//DOM document title aur meta tags ko create aur manipulate karne ke liye use hota hai
+
+//DOM document head aur body ko create aur manipulate karne ke liye use hota hai
+
+//DOM document structure aur layout ko create aur manipulate karne ke liye use hota hai
+
+//DOM document content aur text ko create aur manipulate karne ke liye use hota hai
+
+//DOM document events aur event listeners ko create aur manipulate karne ke liye use hota hai
+
+//DOM document performance aur optimization ko create aur manipulate karne ke liye use hota hai
+
+//DOM document security aur privacy ko create aur manipulate karne ke liye use hota hai
+
+//DOM document accessibility aur usability ko create aur manipulate karne ke liye use hota hai
+
+//DOM document compatibility aur cross-browser support ko create aur manipulate karne ke liye use hota hai
+
+//DOM document standards aur best practices ko create aur manipulate karne ke liye use hota hai
+
+//DOM document tools aur libraries ko create aur manipulate karne ke liye use hota hai
+
+//DOM document frameworks aur platforms ko create aur manipulate karne ke liye use hota hai
+
+//DOM document APIs aur interfaces ko create aur manipulate karne ke liye use hota hai
+
+//DOM document documentation aur resources ko create aur manipulate karne ke liye use hota hai
+
+//DOM document community aur support ko create aur manipulate karne ke liye use hota hai
+
+//DOM document future aur evolution ko create aur manipulate karne ke liye use hota hai
+
+
+
+
+
+
+
+
+
+
+
+
+//DOM is Document Object Model
+
+//DOM is a programming interface for HTML and XML documents
+
+//DOM represents the page so that programs can change the document structure, style, and content
+
+//DOM is a tree-like structure where each node is an object representing a part of the document
+
+//DOM allows us to manipulate the document using JavaScript
+
+//DOM is not part of the JavaScript language, but it is a web standard that JavaScript can use
+
+//DOM is created by the browser when a web page is loaded
+
+//DOM is used to access and manipulate HTML elements, attributes, and text
+
+//DOM is used to create dynamic and interactive web pages
+
+//DOM is used to handle events, such as clicks and key presses
+
+//DOM is used to create animations and effects
+
+//DOM is used to validate forms and user input
+
+//DOM is used to create and modify elements and attributes
+
+//DOM is used to traverse and search the document
+
+//DOM is used to create and manipulate CSS styles
+
+//DOM is used to create and manipulate SVG and Canvas elements
+
+//DOM is used to create and manipulate cookies and local storage
+
+//DOM is used to create and manipulate the browser history
+
+//DOM is used to create and manipulate the URL and query parameters
+
+//DOM is used to create and manipulate the document title and meta tags 
+
+//DOM is used to create and manipulate the document head and body
+
+//DOM is used to create and manipulate the document structure and layout
+
+//DOM is used to create and manipulate the document content and text
+
+//DOM is used to create and manipulate the document events and event listeners
+
+//DOM is used to create and manipulate the document performance and optimization
+
+//DOM is used to create and manipulate the document security and privacy
+
+//DOM is used to create and manipulate the document accessibility and usability
+
+//DOM is used to create and manipulate the document compatibility and cross-browser support
+
+//DOM is used to create and manipulate the document standards and best practices
+
+//DOM is used to create and manipulate the document tools and libraries
+
+//DOM is used to create and manipulate the document frameworks and platforms
+
+//DOM is used to create and manipulate the document APIs and interfaces
+
+//DOM is used to create and manipulate the document documentation and resources 
+
+//DOM is used to create and manipulate the document community and support
+
+//DOM is used to create and manipulate the document future and evolution
+
+//hinglish
+
+//DOM kya hai?
+
+//DOM Document Object Model hai
+
+//DOM HTML aur XML documents ke liye ek programming interface hai
+
+//DOM page ko represent karta hai taaki programs document structure, style, aur content ko change kar sakein
+
+//DOM ek tree-like structure hai jahan har node ek object hai jo document ke ek part ko represent karta hai
+
+//DOM humein document ko JavaScript ke through manipulate karne ki suvidha deta hai
+
+//DOM JavaScript language ka part nahi hai, lekin yeh ek web standard hai jise JavaScript use kar sakta hai
+
+//DOM browser dwara create kiya jata hai jab ek web page load hota hai
+
+//DOM HTML elements, attributes, aur text ko access aur manipulate karne ke liye use hota hai
+
+//DOM dynamic aur interactive web pages banane ke liye use hota hai
+
+//DOM events ko handle karne ke liye use hota hai, jaise clicks aur key presses
+
+//DOM animations aur effects banane ke liye use hota hai
+
+//DOM forms aur user input ko validate karne ke liye use hota hai
+
+//DOM elements aur attributes ko create aur modify karne ke liye use hota hai
+
+//DOM document ko traverse aur search karne ke liye use hota hai
+
+//DOM CSS styles ko create aur manipulate karne ke liye use hota hai
+
+//DOM SVG aur Canvas elements ko create aur manipulate karne ke liye use hota hai
+
+//DOM cookies aur local storage ko create aur manipulate karne ke liye use hota hai
+
+//DOM browser history ko create aur manipulate karne ke liye use hota hai
+
+//DOM URL aur query parameters ko create aur manipulate karne ke liye use hota hai
+
+//DOM document title aur meta tags ko create aur manipulate karne ke liye use hota hai
+
+//DOM document head aur body ko create aur manipulate karne ke liye use hota hai
+
+//DOM document structure aur layout ko create aur manipulate karne ke liye use hota hai
+
+//DOM document content aur text ko create aur manipulate karne ke liye use hota hai
+
+//DOM document events aur event listeners ko create aur manipulate karne ke liye use hota hai
+
+//DOM document performance aur optimization ko create aur manipulate karne ke liye use hota hai
+
+//DOM document security aur privacy ko create aur manipulate karne ke liye use hota hai
+
+//DOM document accessibility aur usability ko create aur manipulate karne ke liye use hota hai
+
+//DOM document compatibility aur cross-browser support ko create aur manipulate karne ke liye use hota hai
+
+//DOM document standards aur best practices ko create aur manipulate karne ke liye use hota hai
+
+//DOM document tools aur libraries ko create aur manipulate karne ke liye use hota hai
+
+//DOM document frameworks aur platforms ko create aur manipulate karne ke liye use hota hai
+
+//DOM document APIs aur interfaces ko create aur manipulate karne ke liye use hota hai
+
+//DOM document documentation aur resources ko create aur manipulate karne ke liye use hota hai
+
+//DOM document community aur support ko create aur manipulate karne ke liye use hota hai
+
+//DOM document future aur evolution ko create aur manipulate karne ke liye use hota hai
+
+
+
+
+
+
+
+
+
+//                 CSSOM?
+
+//CSSOM kya hai?
+
+//CSSOM CSS Object Model hai    
+
+//CSSOM ek programming interface hai jo CSS stylesheets ko represent karta hai
+
+//CSSOM ek tree-like structure hai jahan har node ek object hai jo CSS rule ko represent karta hai
+
+//CSSOM humein CSS stylesheets ko JavaScript ke through manipulate karne ki suvidha deta hai    
+
+//CSSOM JavaScript language ka part nahi hai, lekin yeh ek web standard hai jise JavaScript use kar sakta hai
+
+//CSSOM browser dwara create kiya jata hai jab ek web page load hota hai
+
+//CSSOM CSS rules, properties, aur values ko access aur manipulate karne ke liye use hota hai
+
+//CSSOM dynamic aur interactive web pages banane ke liye use hota hai
+
+//CSSOM styles ko create aur modify karne ke liye use hota hai
+
+//CSSOM document ko traverse aur search karne ke liye use hota hai
+
+//CSSOM animations aur effects banane ke liye use hota hai
+
+//CSSOM performance aur optimization ko create aur manipulate karne ke liye use hota hai
+
+//CSSOM security aur privacy ko create aur manipulate karne ke liye use hota hai
+
+//CSSOM accessibility aur usability ko create aur manipulate karne ke liye use hota hai
+
+//CSSOM compatibility aur cross-browser support ko create aur manipulate karne ke liye use hota hai
+
+//CSSOM standards aur best practices ko create aur manipulate karne ke liye use hota hai
+
+//CSSOM tools aur libraries ko create aur manipulate karne ke liye use hota hai
+
+//CSSOM frameworks aur platforms ko create aur manipulate karne ke liye use hota hai
+
+//CSSOM APIs aur interfaces ko create aur manipulate karne ke liye use hota hai
+
+//CSSOM documentation aur resources ko create aur manipulate karne ke liye use hota hai
+
+//CSSOM community aur support ko create aur manipulate karne ke liye use hota hai
+
+//CSSOM future aur evolution ko create aur manipulate karne ke liye use hota hai
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//bytes-> chars-->strings-->DOM nodes-->DOM tree-->DOM tree of document
+
+//bytes ko chars me convert karna hota hai jisse hum strings bana sakein
+
+//strings ko DOM nodes me convert karna hota hai jisse hum DOM tree bana sakein 
+
+//DOM tree ko document ke DOM tree me convert karna hota hai jisse hum webpage bana sakein
+
+//render tree ko create karna hota hai jisse hum webpage ka visual representation bana sakein
+
+//render tree ko create karne ke liye hum DOM tree aur CSSOM tree ko combine karte hain
+
+//render tree me sirf wahi nodes hote hain jo screen par render hone chahiyein
+
+//render tree me sirf visual elements hote hain
+
+//render tree me non-visual elements nahi hote hain jaise <head>,<script>,<meta> etc
+
+//render tree me sirf wahi elements hote hain jo screen par visible hote hain
+
+//render tree me elements ke styles ki information hoti hai
+
+//browser render tree ka use karta hai content ko screen par paint karne ke liye
+
+//browser DOM tree aur CSSOM tree create karne ke baad render tree create karta hai
+
+//render tree create karne ke baad layout aur paint process hota hai
+
+//layout process me har element ke position aur size calculate kiye jaate hain
+
+//paint process me har element ke pixels ko fill kiya jaata hai
+
+//layout aur paint process browser ke dwara render tree create hone ke baad kiya jaata hai
+
+//layout aur paint process multiple passes me hota hai
+
+//pehla pass layout pass hota hai
+
+//dusra pass paint pass hota hai
+
+//layout pass render tree ko traverse karke har element ke position aur size calculate karta hai
+
+//paint pass render tree ko traverse karke har element ke pixels ko fill karta hai
+
+//layout aur paint process single thread me hota hai
+
+//layout aur paint process blocking manner me hota hai  
+
+//layout aur paint process synchronous manner me hota hai
+
+//layout aur paint process sequential manner me hota hai
+
+//layout aur paint process non-interruptible manner me hota hai
+
+//layout aur paint process non-preemptive manner me hota hai
+
+//layout aur paint process non-parallel manner me hota hai
+
+//layout aur paint process non-concurrent manner me hota hai
+
+//layout aur paint process non-asynchronous manner me hota hai
+
+//layout aur paint process non-distributed manner me hota hai
+
+//layout aur paint process non-scalable manner me hota hai
+
+//ye sab isliye hota hai taaki webpage jaldi se load ho aur smoothly chale
+
+//agar layout aur paint process parallel ya concurrent manner me hota to webpage slow ho jaata aur user experience kharab ho jaata
+
+//isliye browser layout aur paint process ko single thread me blocking manner me karta hai taaki webpage jaldi se load ho aur smoothly chale
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+🔹 Event-Driven Programming Kya Hai?
+
+Event-driven programming ek programming paradigm hai jisme program ka flow decide hota hai events ke basis par.
+
+👉 Event ka matlab hai — koi bhi action (jaise button click, mouse move, API response aana, payment success, etc.).
+
+Isme tum apna code aise likhte ho ki:
+
+Ek event listener lagate ho.
+
+Jab wo event hota hai → ek callback function execute hota hai.
+
+
+
+
+
+
+
+Topics Covered
+
+
+ getElementById()
+ getElementsByClassName()
+ getElementsByTagName()
+ querySelector()
+ querySelectorAll()
+ Internal HTML object collections
+
+
+
+
+
+In this section, we will explore various methods of the DOM (Document Object Model) that allow JavaScript to
+
+access and retrieve specific elements from the web page. These methods provide different ways to select
+
+elements based on their attributes, tags, or CSS selectors. Let's dive into each method
+
+
+
+
+
+
+
+getElementById()
+
+
+The getElementById() method is a commonly used method in the Document Object Model (DOM) of web
+pages. It is a JavaScript method that allows you to retrieve a reference to an HTML element on a web page
+using its unique ID. This method returns a reference to the first element with the specified ID that is found in the
+document.
+Here's a detailed explanation of how to use the getElementById() method in JavaScript:
+Identify the ID of the HTML element you want to retrieve.
+Before using the getElementById() method, you need to know the ID of the HTML element you want to retrieve.
+The ID should be unique within the HTML document.
+Use the getElementById() method to retrieve the HTML element.
+The getElementById() method is called on the document object, which represents the entire HTML document.
+The method takes one argument, which is a string representing the ID of the element you want to retrieve. For
+example, the following code retrieves the HTML element with an ID of "myElement":
+
+The getElementById() method returns a reference to the HTML element with the specified ID. This reference can
+be used to access the properties and methods of the element.
+getElementById()
+
+
+var element = document.getElementById("myElement");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+getElementsByClassName()
+
+
+
+
+The getElementsByClassName() method is a built-in method in JavaScript that is used to retrieve a list of all
+the elements that have a specific class name. This method is used to select one or more elements on a web
+page based on the value of their class attribute. The method returns an HTMLCollection, which is an array-like
+object containing all the elements that match the specified class name.
+Here's a detailed explanation of how to use the getElementsByClassName() method in JavaScript:
+Identify the class name of the HTML elements you want to retrieve.
+Before using the getElementsByClassName() method, you need to know the class name of the HTML elements
+you want to retrieve. The class name should be unique enough to select only the elements you want to retrieve.
+Use the getElementsByClassName() method to retrieve the HTML elements.
+The getElementsByClassName() method is called on the document object, which represents the entire HTML
+document. The method takes one argument, which is a string representing the class name of the elements you
+want to retrieve. For example, the following code retrieves all the HTML elements with a class name of "myClass":
+
+The getElementsByClassName() method returns an HTMLCollection, which is an array-like object that contains
+all the HTML elements that match the specified class name. This collection can be accessed using a numeric
+index or using a loop.
+In summary, the getElementsByClassName() method is a JavaScript method used to retrieve a list of HTML
+elements by their class name. This method is commonly used to manipulate the content and attributes of HTML
+elements on a web page.
+
+
+
+
+
+
+
+getElementsByTagName()
+
+
+
+The getElementsByTagName() method is a built-in method in JavaScript that is used to retrieve a list of all the
+elements with a specific tag name. This method is used to select one or more elements on a web page based
+on the value of their HTML tag. The method returns an HTMLCollection, which is an array-like object containing
+all the elements that match the specified tag name.
+
+
+
+Here's a detailed explanation of how to use the getElementsByTagName() method in JavaScript:
+
+
+
+Identify the tag name of the HTML elements you want to retrieve.
+Before using the getElementsByTagName() method, you need to know the tag name of the HTML elements you
+want to retrieve. The tag name should be unique enough to select only the elements you want to retrieve.
+
+
+
+The getElementsByTagName() method is called on the document object, which represents the entire HTML
+document. The method takes one argument, which is a string representing the tag name of the elements you
+want to retrieve. For example, the following code retrieves all the HTML elements with a tag name of "p":
+
+
+var elements = document.getElementsByTagName("p");
+
+
+
+The getElementsByTagName() method returns an HTMLCollection, which is an array-like object that contains
+all the HTML elements that match the specified tag name. This collection can be accessed using a numeric
+index or using a loop.
+In summary, the getElementsByTagName() method is a JavaScript method used to retrieve a list of HTML
+elements by their tag name. This method is commonly used to manipulate the content and attributes of HTML
+elements on a web page.
+
+
+
+
+
+
+
+
+

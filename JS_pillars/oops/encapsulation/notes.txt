@@ -1,0 +1,323 @@
+🔹 Encapsulation Kya Hai?
+
+Encapsulation ka matlab hai data aur methods ko ek unit (class) ke andar band kar dena, aur unhe bahar se direct access na hone dena.
+Sirf defined methods ke through hi data ko access ya modify kiya ja sakta hai.
+
+👉 Simple words:
+
+"Wrapping data (variables) + code (methods) together in a single unit".
+
+Ye ek capsule ki tarah hota hai, jisme andar medicine (data) hai aur cover (methods) lagakar secure kar dete hai.
+
+
+
+
+
+
+
+
+
+🔹 Why Encapsulation is Important?
+
+Data Hiding (Security) – Private variables bahar se directly accessible nahi hote.
+
+Control Access – Methods ke through data ko access/modify karte hai, jisse validation kar sakte ho.
+
+Flexibility & Maintainability – Agar andar ka implementation badlo, to bhi bahar ka code break nahi hota.
+
+Improved Code Reusability – Class ek reusable capsule ban jaati hai.
+
+
+
+
+
+
+🔹 Constructor Function (Before class keyword)
+
+Jab class ka concept nahi tha, tab log functions ko constructor ki tarah use karte the objects banane ke liye.
+Isme convention tha ki constructor function ka naam Capital letter se start karna chahiye.
+
+
+
+
+
+
+                    🔹 Kaise Kaam Karta tha?
+
+new Person("Aadarsh", 20) likhne se ek new empty object ban jaata hai.
+
+this us naye object ko point karta hai.
+
+Jo properties aur methods this se assign kiye jaate hain, woh us object ke saath attach ho jaate hain.
+
+Function automatically return this kar deta hai (agar tu khud se return na kare to
+
+
+
+
+
+
+.
+
+🔹 Static Members Kya Hote Hain?
+
+Definition: Static members (properties ya methods) aise members hote hain jo class ke sath jude hote hain, object ke sath nahi.
+
+Matlab tumhe unhe access karne ke liye object banane ki zarurat nahi hai, balki directly class ke naam se access karte ho.
+
+
+
+
+🔹 Key Points
+
+Static properties/methods class ke sath attach hote hain, object ke sath nahi.
+
+Tumhe unhe access karne ke liye object banane ki zarurat nahi hoti.
+
+Agar tum objectName.staticMethod() likhoge to error aayega ya undefined milega.
+
+Static members mostly utility functions ya shared properties ke liye use hote hain.
+
+
+🔹 Encapsulation + Static
+
+Agar tumhe common data ya methods sab objects ke liye same rakhne ho, to tum static use karoge.
+
+Example: Car brand sabke liye Tesla hai, to ek ek object mai alag se store karne ki zarurat nahi
+
+
+
+
+
+
+
+
+builer use...........
+
+class Product{
+    #name;
+    #price;
+    #description;
+
+    constructor(builder){
+        console.log("calling product constructor");
+        this.#name = builder.name;
+        if(builder.price>0){
+            this.#price = builder.price;
+        }else{
+            return {};
+        }
+        this.#description = builder.description;
+    }
+
+    displayProductInfo(){
+        console.log(`Product Name:` , this.#name);
+        console.log(`Product Price:` , this.#price);
+        console.log(`Product Description:` , this.#description);
+    }
+
+    get name(){
+        return this.#name;
+    }
+
+    get price(){
+        return this.#price;
+    }
+
+    get description(){
+        return this.#description;
+    }
+
+    set name(name){
+        this.#name = name;
+    }   
+
+    set price(price){
+        this.#price = price;
+    }
+
+    set description(description){
+        this.#description = description;
+    }
+
+    static get Builder(){
+        class Builder{
+            name;
+            price;
+            description;
+
+            constructor(){
+                this.name = '';//default name
+                this.price = 0;//default price
+                this.description = '';//default description
+            }
+
+            setName(name){
+                this.name = name;
+                return this;
+            }
+
+            setPrice(price){
+                this.price = price;
+                return this;
+            }
+
+            setDescription(description){
+                this.description = description;
+                return this;
+            }
+
+            build(){
+                return new Product(this);
+            }
+        }
+        return Builder;
+    }
+
+
+}
+
+let p1 = new Product.Builder()
+    .setName("Product 1")
+    .setPrice(100)
+    .setDescription("Description for Product 1")
+    .build();
+
+p1.displayProductInfo();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+🔹 Object Destructuring in JavaScript
+👉 Definition (MDN style)
+
+Object destructuring ek syntax hai jo objects se properties ko extract karke unhe variables mein assign karne ka short aur clean way provide karta hai.
+
+Instead of writing obj.prop, obj.anotherProp, destructuring allows you to directly unpack values from an object into distinct variables.
+
+
+
+
+const product = {
+  name: "Laptop",
+  price: 50000,
+  brand: "Dell"
+};
+
+// agar mujhe properties chahiye:
+const name = product.name;
+const price = product.price;
+const brand = product.brand;
+
+console.log(name, price, brand); // Output: Laptop 50000 Dell
+
+
+
+
+
+
+
+
+🔸 Rename Variables during Destructuring
+Kabhi aapko variable ka naam alag rakhna ho, tab:
+
+
+
+const product = {
+  name: "Laptop",
+  price: 50000,
+  brand: "Dell"
+};
+
+// rename while destructuring
+const { name: productName, price: productPrice } = product;
+
+console.log(productName, productPrice);
+// Output: Laptop 50000
+
+
+
+
+
+
+
+
+
+🔸 Destructuring in Function Parameters
+
+Bahut useful hota hai jab function ko ek object pass karte ho:
+
+
+
+function printProduct({ name, price, brand }) {
+  console.log(`Name: ${name}, Price: ${price}, Brand: ${brand}`);
+}
+
+const product = {
+  name: "Phone",
+  price: 20000,
+  brand: "Samsung"
+};
+
+printProduct(product);
+// Output: Name: Phone, Price: 20000, Brand: Samsung
+
+
+
+
+
+
+🔹 Nested Object
+
+
+const person = {
+  name: "Aadarsh",
+  age: 20,
+  address: {
+    city: "Ghaziabad",
+    state: "UP",
+    country: "India"
+  }
+};
+
+// Destructuring nested object
+const { name, address: { city, country } } = person;
+
+console.log(name);     // Aadarsh
+console.log(city);     // Ghaziabad
+console.log(country);  // India
+
+
+
+
+
+
+
+
+
+
+
+
+                    spread Operator
+
+const product = {
+    name: "Product 1",
+    price: 100,
+    description: "Description for Product 1"
+};
+
+const clonedProduct = { ...product };
+
+console.log(clonedProduct);
+
+
